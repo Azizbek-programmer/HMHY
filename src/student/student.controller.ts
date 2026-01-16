@@ -51,7 +51,7 @@ export class StudentController {
     return this.studentService.findAll(query);
   }
 
-  @UseGuards(AdminAuthGuard, RolesGuard)
+  // @UseGuards(AdminAuthGuard, RolesGuard)
   @Roles('admin')
   @Get('teachers-all')
   @ApiBearerAuth()

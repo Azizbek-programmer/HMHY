@@ -11,3 +11,6 @@ export class UpdateLessonDto extends PartialType(CreateLessonDto) {
   @IsUUID()
   studentId?: string;
 }
+
+// src/hooks/useUpdateLesson.ts
+

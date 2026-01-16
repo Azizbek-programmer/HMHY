@@ -1,5 +1,5 @@
-import { Update, Start, Ctx, Help, Command } from 'nestjs-telegraf';
-import { Context } from 'telegraf';
+import { Update, Start, Ctx, Help, Command, Hears } from 'nestjs-telegraf';
+import { Context, Markup } from 'telegraf';
 import { BotService } from './bot.service';
 
 interface BotContext extends Context {
@@ -143,4 +143,30 @@ async onLessonHistory(@Ctx() ctx: Context) {
     console.log(error);
   }
 }
+
+@Hears('HMHY')
+  async onHMHY(@Ctx() ctx: Context) {
+    try {
+      const tgId = ctx.from?.id!;
+
+      const student = await this.botService.getStudentByTgId(tgId);
+
+      if (!student) {
+        await ctx.reply("❗ Avval ro‘yxatdan o‘ting. /start ni bosing.");
+        return;
+      }
+
+      await ctx.reply(
+        "🚀 Dashboardga o‘ting:",
+        Markup.inlineKeyboard([
+          Markup.button.webApp(
+            "🧑‍💻 Profil / Dashboard",
+            "https://language-erp-front-gb6dom00p-kamolov607-gmailcoms-projects.vercel.app/"
+          ),
+        ]),
+      );
+    } catch (error) {
+      console.log('HMHY error', error);
+    }
+  }
 }
